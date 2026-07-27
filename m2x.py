@@ -58,7 +58,9 @@ KEYBOARD_SPECIALS = {
     "space": Key.space, "enter": Key.enter, "shift": Key.shift, "ctrl": Key.ctrl, "alt": Key.alt, 
     "tab": Key.tab, "esc": Key.esc, "backspace": Key.backspace, "up": Key.up, "down": Key.down, 
     "left": Key.left, "right": Key.right, "f1": Key.f1, "f2": Key.f2, "f3": Key.f3, "f4": Key.f4,
-    "f5": Key.f5, "f6": Key.f6, "f7": Key.f7, "f8": Key.f8, "f9": Key.f9, "f10": Key.f10, "f11": Key.f11, "f12": Key.f12
+    "f5": Key.f5, "f6": Key.f6, "f7": Key.f7, "f8": Key.f8, "f9": Key.f9, "f10": Key.f10, "f11": Key.f11, "f12": Key.f12,
+    "pageup": Key.page_up, "pagedown": Key.page_down, "printscreen": Key.print_screen, "home": Key.home, "end": Key.end,
+    "win": Key.cmd, "windows": Key.cmd
 }
 
 MOUSE_BTNS = {
@@ -76,7 +78,6 @@ SYS_ACTIONS_DIGITAL = [
 ]
 
 SYS_ACTIONS_ANALOG = ["SYS_BRIGHT_SET"]
-# --- NEW: Delta-based actions for rotary knobs ---
 DIAL_ACTIONS = ["SYS_VOL_DIAL", "MOUSE_SCROLL_DIAL", "SYS_BRIGHT_DIAL"]
 
 
@@ -87,7 +88,7 @@ class MidiMapperApp:
         self.root.geometry("480x660")  
         self.root.minsize(450, 660) 
         
-        icon_path = get_resource_path("midi2x.ico")
+        icon_path = get_resource_path("M2X.ico")
         if os.path.exists(icon_path):
             self.root.iconbitmap(icon_path)
             
@@ -131,7 +132,7 @@ class MidiMapperApp:
         self.pressed_keys = set() 
         self.active_runs = set()  
         self.active_turbos = {}  
-        self.last_cc_values = {} # NEW: Tracks previous knob positions for Delta math
+        self.last_cc_values = {} 
         
         self.root.bind("<Unmap>", self.on_minimize)
         
@@ -326,7 +327,7 @@ class MidiMapperApp:
 
         self.tester_win = tk.Toplevel(self.root)
         
-        icon_path = get_resource_path("midi2x.ico")
+        icon_path = get_resource_path("M2X.ico")
         if os.path.exists(icon_path):
             self.tester_win.iconbitmap(icon_path)
             
@@ -398,7 +399,7 @@ class MidiMapperApp:
             pystray.MenuItem('Restore M2X', self.restore_from_tray, default=True),
             pystray.MenuItem('Quit', self.quit_from_tray)
         )
-        icon_path = get_resource_path("midi2x.ico")
+        icon_path = get_resource_path("M2X.ico")
         if os.path.exists(icon_path):
             image = Image.open(icon_path)
         else:
@@ -448,7 +449,7 @@ class MidiMapperApp:
             filepath = os.path.join(base_path, filename)
 
         self.editor_win = tk.Toplevel(self.root)
-        icon_path = get_resource_path("midi2x.ico")
+        icon_path = get_resource_path("M2X.ico")
         if os.path.exists(icon_path): self.editor_win.iconbitmap(icon_path)
         self.editor_win.title(f"Editing: {filename}")
         self.editor_win.geometry("550x620")
@@ -593,7 +594,8 @@ Analog:  LEFT_TRIGGER (L2), RIGHT_TRIGGER (R2)
 Prefix with 'KEY_' (e.g., KEY_w, KEY_1, KEY_a)
 Special: KEY_space, KEY_enter, KEY_shift, KEY_ctrl, KEY_alt
          KEY_tab, KEY_esc, KEY_backspace, KEY_up, KEY_down
-         KEY_left, KEY_right, KEY_f1 to KEY_f12
+         KEY_left, KEY_right, KEY_pageup, KEY_pagedown, 
+         KEY_home, KEY_end, KEY_printscreen, KEY_win, KEY_f1 to KEY_f12
 
 [MOUSE]
 Buttons: MOUSE_LEFT, MOUSE_RIGHT, MOUSE_MIDDLE
@@ -733,8 +735,9 @@ MOUSE_SCROLL_SPEED = 2.0
 #
 # KEYBOARD OUTPUT:
 #   Prefix with 'KEY_' (e.g., KEY_w, KEY_1, KEY_a)
-#   Special keys: KEY_space, KEY_enter, KEY_shift, KEY_ctrl, KEY_alt, 
-#                 KEY_tab, KEY_esc, KEY_backspace, KEY_up, KEY_down, KEY_left, KEY_right
+#   Special keys: KEY_space, KEY_enter, KEY_shift, KEY_ctrl, KEY_alt, KEY_win
+#                 KEY_tab, KEY_esc, KEY_backspace, KEY_up, KEY_down, KEY_left, KEY_right,
+#                 KEY_pageup, KEY_pagedown, KEY_home, KEY_end, KEY_printscreen
 #   Function keys: KEY_f1 through KEY_f12
 #
 # MOUSE EMULATION:
