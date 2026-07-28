@@ -1,6 +1,7 @@
 M2X (MIDI to X) 🎛️ ➡️ 🎮
 
 Ivor@ivorcreative.com 2026
+Check out my products at ivormade.etsy.com if you like this app
 
 M2X is a lightweight, powerful Windows utility designed to translate MIDI hardware signals into virtual Xbox 360 controller inputs, keyboard strokes, mouse movements, and native system commands.
 Originally designed to bridge the gap between MIDI keyboards/drum pads and rhythm games (Pop'n Music, Pianista, Sound Voltex, OSU!, EZ2ON). M2X has evolved into a hardware mapping suite for games, productivity and streaming applications
@@ -30,3 +31,4 @@ Clone this repository:
 ```bash
    git clone [https://github.com/ivorcreative/M2X.git](https://github.com/ivorcreative/M2X.git)
    cd M2X
+
