@@ -55,12 +55,28 @@ ANALOG_ACTIONS = [
 ]
 
 KEYBOARD_SPECIALS = {
-    "space": Key.space, "enter": Key.enter, "shift": Key.shift, "ctrl": Key.ctrl, "alt": Key.alt, 
-    "tab": Key.tab, "esc": Key.esc, "backspace": Key.backspace, "up": Key.up, "down": Key.down, 
-    "left": Key.left, "right": Key.right, "f1": Key.f1, "f2": Key.f2, "f3": Key.f3, "f4": Key.f4,
-    "f5": Key.f5, "f6": Key.f6, "f7": Key.f7, "f8": Key.f8, "f9": Key.f9, "f10": Key.f10, "f11": Key.f11, "f12": Key.f12,
-    "pageup": Key.page_up, "pagedown": Key.page_down, "printscreen": Key.print_screen, "home": Key.home, "end": Key.end,
-    "win": Key.cmd, "windows": Key.cmd
+    # Standard Controls
+    "space": Key.space, "enter": Key.enter, "tab": Key.tab, "esc": Key.esc, "backspace": Key.backspace,
+    "up": Key.up, "down": Key.down, "left": Key.left, "right": Key.right, 
+    "f1": Key.f1, "f2": Key.f2, "f3": Key.f3, "f4": Key.f4,
+    "f5": Key.f5, "f6": Key.f6, "f7": Key.f7, "f8": Key.f8, 
+    "f9": Key.f9, "f10": Key.f10, "f11": Key.f11, "f12": Key.f12,
+    "pageup": Key.page_up, "pagedown": Key.page_down, "printscreen": Key.print_screen, 
+    "home": Key.home, "end": Key.end, "insert": Key.insert, "delete": Key.delete,
+    "capslock": Key.caps_lock, "scrolllock": Key.scroll_lock, "pause": Key.pause, "menu": Key.menu,
+    
+    # Modifiers
+    "shift": Key.shift, "shift_l": Key.shift_l, "shift_r": Key.shift_r, 
+    "ctrl": Key.ctrl, "ctrl_l": Key.ctrl_l, "ctrl_r": Key.ctrl_r, 
+    "alt": Key.alt, "alt_l": Key.alt_l, "alt_r": Key.alt_r, 
+    "win": Key.cmd, "windows": Key.cmd, "win_l": Key.cmd_l, "win_r": Key.cmd_r,
+    
+    # Symbols
+    "minus": "-", "dash": "-", "equal": "=", "equals": "=", "plus": "+",
+    "bracketleft": "[", "leftbracket": "[", "bracketright": "]", "rightbracket": "]",
+    "backslash": "\\", "semicolon": ";", "quote": "'", "apostrophe": "'",
+    "comma": ",", "period": ".", "dot": ".", "slash": "/", "forwardslash": "/",
+    "grave": "`", "backtick": "`", "tilde": "~"
 }
 
 MOUSE_BTNS = {
@@ -592,10 +608,17 @@ Analog:  LEFT_TRIGGER (L2), RIGHT_TRIGGER (R2)
 
 [KEYBOARD]
 Prefix with 'KEY_' (e.g., KEY_w, KEY_1, KEY_a)
-Special: KEY_space, KEY_enter, KEY_shift, KEY_ctrl, KEY_alt
-         KEY_tab, KEY_esc, KEY_backspace, KEY_up, KEY_down
-         KEY_left, KEY_right, KEY_pageup, KEY_pagedown, 
-         KEY_home, KEY_end, KEY_printscreen, KEY_win, KEY_f1 to KEY_f12
+Modifiers: KEY_shift (or _l/_r), KEY_ctrl (or _l/_r), 
+           KEY_alt (or _l/_r), KEY_win (or _l/_r)
+Special: KEY_space, KEY_enter, KEY_tab, KEY_esc, KEY_backspace, 
+         KEY_insert, KEY_delete, KEY_home, KEY_end, KEY_pageup, 
+         KEY_pagedown, KEY_up, KEY_down, KEY_left, KEY_right, 
+         KEY_printscreen, KEY_scrolllock, KEY_pause, KEY_menu, 
+         KEY_capslock, KEY_f1 to KEY_f12
+Symbols: KEY_minus, KEY_plus, KEY_equal, KEY_bracketleft, 
+         KEY_bracketright, KEY_backslash, KEY_semicolon, 
+         KEY_quote, KEY_comma, KEY_period, KEY_slash, 
+         KEY_tilde, KEY_backtick
 
 [MOUSE]
 Buttons: MOUSE_LEFT, MOUSE_RIGHT, MOUSE_MIDDLE
@@ -693,7 +716,7 @@ MOUSE_SCROLL_SPEED = 2.0 (Scroll wheel sensitivity)
         self.root.after(0, update_log)
 
     def create_default_config(self, filepath):
-        default_content = """# MIDI to X by IvorCreative
+        default_content = r"""# MIDI to X by IvorCreative
 # ivor@ivorcreative.com
 # 
 # CONFIG FORMAT: [INPUT MIDI] = [OUTPUT ACTION]
@@ -735,10 +758,17 @@ MOUSE_SCROLL_SPEED = 2.0
 #
 # KEYBOARD OUTPUT:
 #   Prefix with 'KEY_' (e.g., KEY_w, KEY_1, KEY_a)
-#   Special keys: KEY_space, KEY_enter, KEY_shift, KEY_ctrl, KEY_alt, KEY_win
-#                 KEY_tab, KEY_esc, KEY_backspace, KEY_up, KEY_down, KEY_left, KEY_right,
-#                 KEY_pageup, KEY_pagedown, KEY_home, KEY_end, KEY_printscreen
-#   Function keys: KEY_f1 through KEY_f12
+#   Modifiers: KEY_shift (or _l/_r), KEY_ctrl (or _l/_r), 
+#              KEY_alt (or _l/_r), KEY_win (or _l/_r)
+#   Special: KEY_space, KEY_enter, KEY_tab, KEY_esc, KEY_backspace, 
+#            KEY_insert, KEY_delete, KEY_home, KEY_end, KEY_pageup, 
+#            KEY_pagedown, KEY_up, KEY_down, KEY_left, KEY_right, 
+#            KEY_printscreen, KEY_scrolllock, KEY_pause, KEY_menu, 
+#            KEY_capslock, KEY_f1 to KEY_f12
+#   Symbols: KEY_minus, KEY_plus, KEY_equal, KEY_bracketleft, 
+#            KEY_bracketright, KEY_backslash, KEY_semicolon, 
+#            KEY_quote, KEY_comma, KEY_period, KEY_slash, 
+#            KEY_tilde, KEY_backtick
 #
 # MOUSE EMULATION:
 #   Buttons: MOUSE_LEFT, MOUSE_RIGHT, MOUSE_MIDDLE
@@ -1015,13 +1045,24 @@ CC64 = KEY_esc
 
             if action.startswith("KEY_"):
                 k_name = action[4:].lower()
-                key_obj = KEYBOARD_SPECIALS.get(k_name, k_name)
-                if is_pressed:
-                    self.kb.press(key_obj)
-                    self.pressed_keys.add(key_obj)
+                
+                # Check symbols dictionary first, otherwise default to Key
+                if k_name in KEYBOARD_SPECIALS:
+                    key_obj = KEYBOARD_SPECIALS[k_name]
+                    if is_pressed:
+                        self.kb.press(key_obj)
+                        self.pressed_keys.add(key_obj)
+                    else:
+                        self.kb.release(key_obj)
+                        if key_obj in self.pressed_keys: self.pressed_keys.remove(key_obj)
                 else:
-                    self.kb.release(key_obj)
-                    if key_obj in self.pressed_keys: self.pressed_keys.remove(key_obj)
+                    # Single character keys like KEY_a or KEY_1
+                    if is_pressed:
+                        self.kb.press(k_name)
+                        self.pressed_keys.add(k_name)
+                    else:
+                        self.kb.release(k_name)
+                        if k_name in self.pressed_keys: self.pressed_keys.remove(k_name)
                 continue
                 
             if action in MOUSE_BTNS:
@@ -1142,13 +1183,21 @@ CC64 = KEY_esc
 
             if action.startswith("KEY_"):
                 k_name = action[4:].lower()
-                key_obj = KEYBOARD_SPECIALS.get(k_name, k_name)
-                if midi_value > 63:
-                    self.kb.press(key_obj)
-                    self.pressed_keys.add(key_obj)
+                if k_name in KEYBOARD_SPECIALS:
+                    key_obj = KEYBOARD_SPECIALS[k_name]
+                    if midi_value > 63:
+                        self.kb.press(key_obj)
+                        self.pressed_keys.add(key_obj)
+                    else:
+                        self.kb.release(key_obj)
+                        if key_obj in self.pressed_keys: self.pressed_keys.remove(key_obj)
                 else:
-                    self.kb.release(key_obj)
-                    if key_obj in self.pressed_keys: self.pressed_keys.remove(key_obj)
+                    if midi_value > 63:
+                        self.kb.press(k_name)
+                        self.pressed_keys.add(k_name)
+                    else:
+                        self.kb.release(k_name)
+                        if k_name in self.pressed_keys: self.pressed_keys.remove(k_name)
                 continue
                 
             if action in MOUSE_BTNS:
@@ -1254,13 +1303,21 @@ CC64 = KEY_esc
 
             if action.startswith("KEY_"):
                 k_name = action[4:].lower()
-                key_obj = KEYBOARD_SPECIALS.get(k_name, k_name)
-                if pitch_value > 4096:
-                    self.kb.press(key_obj)
-                    self.pressed_keys.add(key_obj)
+                if k_name in KEYBOARD_SPECIALS:
+                    key_obj = KEYBOARD_SPECIALS[k_name]
+                    if pitch_value > 4096:
+                        self.kb.press(key_obj)
+                        self.pressed_keys.add(key_obj)
+                    else:
+                        self.kb.release(key_obj)
+                        if key_obj in self.pressed_keys: self.pressed_keys.remove(key_obj)
                 else:
-                    self.kb.release(key_obj)
-                    if key_obj in self.pressed_keys: self.pressed_keys.remove(key_obj)
+                    if pitch_value > 4096:
+                        self.kb.press(k_name)
+                        self.pressed_keys.add(k_name)
+                    else:
+                        self.kb.release(k_name)
+                        if k_name in self.pressed_keys: self.pressed_keys.remove(k_name)
                 continue
 
             if action in MOUSE_BTNS:
